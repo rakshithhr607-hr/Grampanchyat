@@ -1,8 +1,10 @@
 import React from 'react';
 import { FileText, Clock, CheckCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../../i18n/LanguageContext';
 import '../Documents/Documents.css';
 const Documents = () => {
+  const { t } = useLanguage();
   const documents = [
     {
       id: 'birth-certificate',
@@ -58,9 +60,9 @@ const Documents = () => {
 
       <section className="documents-hero">
         <div className="container text-center">
-          <h1 className="documents-title">Document Services</h1>
+          <h1 className="documents-title">{t('docs.title')}</h1>
           <p className="documents-description">
-            Apply for essential certificates and documents online with easy tracking
+            {t('docs.subtitle')}
           </p>
         </div>
       </section>
@@ -79,7 +81,7 @@ const Documents = () => {
                   <p className="document-card-description">{doc.description}</p>
 
                   <div className="required-docs-section">
-                    <h4>Required Documents:</h4>
+                    <h4>{t('docs.requiredDocs')}</h4>
                     <ul className="required-docs-list">
                       {doc.requiredDocs.map((reqDoc, idx) => (
                         <li key={idx} className="required-doc-item">
@@ -99,7 +101,7 @@ const Documents = () => {
                   </div>
 
                   <Link to={`/documents/apply/${doc.id}`}>
-                    <button className="service-button">Apply Now</button>
+                    <button className="service-button">{t('docs.applyNow')}</button>
                   </Link>
                 </div>
               );
@@ -108,7 +110,7 @@ const Documents = () => {
 
           <div className="status-check-btn-wrapper">
             <Link to="/documents/documentstatus">
-              <button className="status-check-button">Check Application Status</button>
+              <button className="status-check-button">{t('docs.checkStatus')}</button>
             </Link>
           </div>
         </div>

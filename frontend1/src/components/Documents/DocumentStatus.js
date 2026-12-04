@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { CheckCircle, Clock, AlertCircle, Eye, Download } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../../i18n/LanguageContext';
 import './DocumentStatus.css';
 
 const DocumentStatus = () => {
+  const { t } = useLanguage();
   const [applications, setApplications] = useState([]);
 
   useEffect(() => {
@@ -69,9 +71,9 @@ const DocumentStatus = () => {
     <div className="document-status-wrapper">
       <section className="hero">
         <div className="hero-content">
-          <h1 className="hero-title">Application Status</h1>
+          <h1 className="hero-title">{t('docs.statusTitle')}</h1>
           <p className="hero-description">
-            Track the progress of your document applications
+            {t('docs.statusSubtitle')}
           </p>
         </div>
       </section>
@@ -81,10 +83,10 @@ const DocumentStatus = () => {
           {applications.length === 0 ? (
             <div className="empty-card">
               <AlertCircle className="empty-icon" />
-              <h3>No Applications Found</h3>
-              <p>You haven't submitted any document applications yet.</p>
+              <h3>{t('docs.noApps')}</h3>
+              <p>{t('docs.noAppsDesc')}</p>
               <Link to="/documents">
-                <button className="apply-button">Apply for Documents</button>
+                <button className="apply-button">{t('docs.applyForDocs')}</button>
               </Link>
             </div>
           ) : (

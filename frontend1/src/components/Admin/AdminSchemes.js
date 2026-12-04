@@ -9,9 +9,11 @@ import {
   CheckCircle,
   XCircle,
 } from 'lucide-react';
+import { useLanguage } from '../../i18n/LanguageContext';
 import './AdminSchemes.css';
 
 const AdminSchemes = () => {
+  const { t } = useLanguage();
   const [schemes, setSchemes] = useState([]);
   const [newScheme, setNewScheme] = useState({
     name: '', eligibility: '', benefits: '', link: '', category: '', targetState: '',
@@ -86,12 +88,12 @@ const AdminSchemes = () => {
   return (
     <div className="admin-schemes-container">
       <header className="header">
-        <h1>Government Schemes</h1>
+        <h1>{t('schemes.title')}</h1>
         <button className="btn-add" onClick={() => {
           setShowAddForm(true);
           setEditingScheme(null);
         }}>
-          <Plus size={18} /> Add Scheme
+          <Plus size={18} /> {t('admin.manageSchemes')}
         </button>
       </header>
 

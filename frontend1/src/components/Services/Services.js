@@ -1,17 +1,19 @@
 import React from 'react';
 import {
   FileText, Award, MessageSquare, Users,
-  ArrowRight, Clock, CheckCircle
+  ArrowRight, Clock, CheckCircle, AlertTriangle
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../../i18n/LanguageContext';
 import './Services.css';
 
 const Services = () => {
+  const { t } = useLanguage();
   const services = [
     {
       icon: FileText,
-      title: "Document Services",
-      description: "Apply for essential certificates and documents online",
+      title: t('home.docCardTitle'),
+      description: t('services.docDesc'),
       colorClass: "orange-bg",
       iconColorClass: "orange-icon",
       documents: [
@@ -21,13 +23,13 @@ const Services = () => {
         "Caste Certificate",
         "Residence Certificate"
       ],
-      processingTime: "3-7 working days",
+      processingTime: t('services.docTime'),
       linkTo: "/documents"
     },
     {
       icon: Award,
-      title: "Government Schemes",
-      description: "Access various central and state government welfare schemes",
+      title: t('home.schemeCardTitle'),
+      description: t('services.schemeDesc'),
       colorClass: "green-bg",
       iconColorClass: "green-icon",
       documents: [
@@ -37,29 +39,29 @@ const Services = () => {
         "Ayushman Bharat",
         "Old Age Pension"
       ],
-      processingTime: "Instant eligibility check",
+      processingTime: t('services.schemeTime'),
       linkTo: "/schemes"
     },
     {
       icon: MessageSquare,
-      title: "Grievance Portal",
-      description: "Submit and track complaints with transparent resolution",
+      title: t('home.grievanceCardTitle'),
+      description: t('services.grievanceDesc'),
       colorClass: "blue-bg",
       iconColorClass: "blue-icon",
       documents: [
-        "Water Supply Issues",
-        "Road & Infrastructure",
-        "Electricity Problems",
-        "Public Health Concerns",
-        "Administrative Complaints"
+        t('cat.Water Supply'),
+        t('cat.Road Maintenance'),
+        t('cat.Electricity'),
+        t('cat.Healthcare'),
+        t('cat.Government Services')
       ],
-      processingTime: "15 days maximum",
+      processingTime: t('services.grievanceTime'),
       linkTo: "/grievances"
     },
     {
       icon: Users,
-      title: "Community Services",
-      description: "Participate in village development and community programs",
+      title: t('home.communityCardTitle'),
+      description: t('services.communityDesc'),
       colorClass: "purple-bg",
       iconColorClass: "purple-icon",
       documents: [
@@ -69,15 +71,31 @@ const Services = () => {
         "Volunteer Programs",
         "Local Announcements"
       ],
-      processingTime: "Real-time updates",
+      processingTime: t('services.communityTime'),
       linkTo: "/notice-board"
+    },
+    {
+      icon: AlertTriangle,
+      title: t('services.complaintTitle'),
+      description: t('services.complaintDesc'),
+      colorClass: "orange-bg",
+      iconColorClass: "orange-icon",
+      documents: [
+        t('complaints.tabRegister'),
+        t('complaints.yourPhotos'),
+        t('complaints.trackBtn'),
+        t('complaints.timelineTitle'),
+        t('complaints.feedbackTitle')
+      ],
+      processingTime: t('services.complaintTime'),
+      linkTo: "/complaints"
     }
   ];
 
   return (
     <div className="services-page">
       <header className="header">
-        <h2 className="header-title">Village Services Portal</h2>
+        <h2 className="header-title">{t('services.title')}</h2>
       </header>
 
       {/* <section className="hero-section">
@@ -110,7 +128,7 @@ const Services = () => {
                   <div className="service-documents">
                     <h3 className="section-heading">
                       <CheckCircle className="icon-green" />
-                      Available Services
+                      {t('services.available')}
                     </h3>
                     <ul className="documents-list">
                       {service.documents.map((doc, i) => (
@@ -126,13 +144,13 @@ const Services = () => {
                     <div className="processing-time">
                       <h3 className="section-heading">
                         <Clock className="icon-blue" />
-                        Processing Time
+                        {t('services.processingTime')}
                       </h3>
                       <p className="processing-text">{service.processingTime}</p>
                     </div>
 
                     <Link to={service.linkTo} className={`service-button ${service.iconColorClass}`}>
-                      Access Service
+                      {t('services.accessService')}
                       <ArrowRight className="button-icon" />
                     </Link>
                   </div>
@@ -144,7 +162,7 @@ const Services = () => {
       </section>
 
       <footer className="footer">
-        <p>© 2025 Village Services. All rights reserved.</p>
+        <p>{t('services.footer')}</p>
       </footer>
     </div>
   );

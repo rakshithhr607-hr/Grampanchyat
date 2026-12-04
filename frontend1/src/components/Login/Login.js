@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
 import { User, Shield } from 'react-feather';
 import { Link, useNavigate } from 'react-router-dom';
+import { API_BASE_URL, setStoredAuth } from '../../utils/api';
+import { useLanguage } from '../../i18n/LanguageContext';
 import './Login.css';
 
 const Login = () => {
+  const { t } = useLanguage();
   const [loginType, setLoginType] = useState('citizen');
   const [formData, setFormData] = useState({
     email: '',
@@ -23,8 +26,8 @@ const Login = () => {
     e.preventDefault();
   const endpoint =
   loginType === 'citizen'
-    ? 'http://localhost:5000/api/auth/login/citizen'
-    : 'http://localhost:5000/api/auth/login/admin';
+    ? `${API_BASE_URL}/api/auth/login/citizen`
+    : `${API_BASE_URL}/api/auth/login/admin`;
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
@@ -36,9 +39,7 @@ const Login = () => {
 
       if (response.ok) {
         alert(data.message || 'Login successful!');
-        if (data.token) {
-          localStorage.setItem('token', data.token);
-        }
+        setStoredAuth(data.token, data.user);
         if (loginType === 'citizen') {
           navigate('/');
         } else if (loginType === 'official') {
@@ -64,8 +65,8 @@ const Login = () => {
       <main className="login-main">
         <div className="login-card">
           <div className="login-card-header">
-            <h2>Login to your account</h2>
-            <p>Access GramConnect services by logging in</p>
+            <h2>{t('auth.loginTitle')}</h2>
+            <p>{t('auth.loginSubtitle')}</p>
           </div>
 
           <div className="tabs">
@@ -75,27 +76,27 @@ const Login = () => {
                 onClick={() => setLoginType('citizen')}
                 type="button"
               >
-                <User size={16} /> Citizen
+                <User size={16} /> {t('auth.citizen')}
               </button>
               <button
                 className={`tab-button ${loginType === 'official' ? 'active' : ''}`}
                 onClick={() => setLoginType('official')}
                 type="button"
               >
-                <Shield size={16} /> Official
+                <Shield size={16} /> {t('auth.official')}
               </button>
             </div>
 
             <form onSubmit={handleSubmit} className="login-form">
               <div className="form-group">
                 <label htmlFor="email" className="form-label">
-                  {loginType === 'citizen' ? 'Email Address' : 'Official Email'}
+                  {loginType === 'citizen' ? t('auth.email') : t('auth.officialEmail')}
                 </label>
                 <input
                   id="email"
                   name="email"
                   type="email"
-                  placeholder="Enter email"
+                  placeholder={t('auth.enterEmail')}
                   className="form-input"
                   value={formData.email}
                   onChange={handleChange}
@@ -105,13 +106,13 @@ const Login = () => {
 
               <div className="form-group">
                 <label htmlFor="password" className="form-label">
-                  Password
+                  {t('auth.password')}
                 </label>
                 <input
                   id="password"
                   name="password"
                   type="password"
-                  placeholder="Enter password"
+                  placeholder={t('auth.enterPassword')}
                   className="form-input"
                   value={formData.password}
                   onChange={handleChange}
@@ -120,11 +121,11 @@ const Login = () => {
               </div>
 
               <button type="submit" className="btn btn-primary">
-                Login
+                {t('nav.login')}
               </button>
 
               <p className="login-link">
-                Don't have an account? <Link to="/register">Register</Link>
+                {t('auth.noAccount')} <Link to="/register">{t('nav.register')}</Link>
               </p>
             </form>
           </div>

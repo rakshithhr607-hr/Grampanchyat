@@ -19,6 +19,7 @@
     "i18next-http-middleware": "^3.7.4",
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.15.1",
+    "multer": "^2.5.0",
     "pdfkit": "^0.17.1"
   },
   "devDependencies": {

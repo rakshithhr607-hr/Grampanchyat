@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Calendar, Bell, Plus, Edit, Trash2, Eye, ArrowLeft, Users, Megaphone } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../../i18n/LanguageContext';
 import './AdminCommunity.css';
 const AdminCommunity = () => {
+  const { t } = useLanguage();
   const [notices, setNotices] = useState([]);
   const [selectedNotice, setSelectedNotice] = useState(null);
   const [isAddingNotice, setIsAddingNotice] = useState(false);
@@ -101,11 +103,11 @@ const AdminCommunity = () => {
     <div className="min-h-screen p-6 bg-gray-50">
       <Link to="/admin/admindashboard" className="inline-flex items-center mb-4 text-blue-600 hover:underline">
         <ArrowLeft className="h-5 w-5 mr-1" />
-        Back to Dashboard
+        {t('adminComp.backDashboard')}
       </Link>
 
-      <h1 className="text-3xl font-bold mb-2">Community Management</h1>
-      <p className="mb-6 text-gray-700">Schedule meetings, add notices, and manage community announcements</p>
+      <h1 className="text-3xl font-bold mb-2">{t('admin.communityNotices')}</h1>
+      <p className="mb-6 text-gray-700">{t('notices.subtitle')}</p>
 
       <button
         className="bg-purple-600 text-white px-4 py-2 rounded mb-6 flex items-center"

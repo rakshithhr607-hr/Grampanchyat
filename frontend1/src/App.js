@@ -1,5 +1,6 @@
 import React from 'react';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { LanguageProvider } from './i18n/LanguageContext';
 
 import Navbar from './components/Navbar/Navbar';
 import Home from './components/Home/Home';
@@ -17,14 +18,17 @@ import AdminDocuments from './components/Admin/AdminDocuments';
 import AdminGrievances from './components/Admin/AdminGrievances';
 import AdminSchemes from './components/Admin/AdminSchemes';
 import AdminCommunity from './components/Admin/AdminCommunity';
+import AdminComplaints from './components/Admin/AdminComplaints';
 import Grievances from './components/Grievances/Grievances';
+import Complaints from './components/Complaints/Complaints';
 import ContactPage from './components/Contact/ContactPage';
 
 function App() {
   return (
-    <Router>
-      <Navbar />
-      <Routes>
+    <LanguageProvider>
+      <Router>
+        <Navbar />
+        <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
          <Route path="/register" element={<Register />} />
@@ -34,6 +38,7 @@ function App() {
          <Route path="/admin/AdminGrievances" element={<AdminGrievances />} />
          <Route path="/admin/AdminCommunity" element={<AdminCommunity />} />
          <Route path="/admin/AdminSchemes" element={<AdminSchemes />} />
+         <Route path="/admin/complaints" element={<AdminComplaints />} />
          
         <Route path="/services" element={<Services />} />
          <Route path="/documents" element={<Documents />} />
@@ -41,13 +46,15 @@ function App() {
          <Route path="/documents/apply/:documentId" element={<DocumentApplication />} />
 
         <Route path='/grievances' element={<Grievances/>} />
+        <Route path='/complaints' element={<Complaints />} />
         <Route path="/schemes" element={<Schemes />} />
         <Route path="/notice-board" element={<NoticeBoard/>} />
         <Route path="/contact" element={<ContactPage/>} />
         
         {/* Add more routes as needed */}
-      </Routes>
-    </Router>
+        </Routes>
+      </Router>
+    </LanguageProvider>
   );
 }
 

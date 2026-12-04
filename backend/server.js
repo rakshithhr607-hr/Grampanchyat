@@ -1,6 +1,8 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import connectDB from './config/db.js';
 
 import authRoutes from './routes/authRoutes.js';
@@ -9,8 +11,10 @@ import schemeRoutes from './routes/schemeRoutes.js';
 import grievanceRoutes from './routes/grievanceRoutes.js';
 import communityRoutes from './routes/communityRoutes.js';
 import noticeRoutes from './routes/noticeRoutes.js';
+import complaintRoutes from './routes/complaintRoutes.js';
 
-dotenv.config();
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+dotenv.config({ path: path.join(__dirname, '.env') });
 connectDB();
 
 const app = express();
@@ -26,6 +30,7 @@ app.use(cors({
 }));
 
 app.use(express.json());
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // Remove i18n if unused
 app.get('/api/welcome', (req, res) => {
@@ -39,6 +44,7 @@ app.use('/api/schemes', schemeRoutes);
 app.use('/api/grievances', grievanceRoutes);
 app.use('/api/community', communityRoutes);
 app.use('/api/notices', noticeRoutes);
+app.use('/api/complaints', complaintRoutes);
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));

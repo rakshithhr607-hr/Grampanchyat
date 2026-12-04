@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { MessageSquare, Eye, CheckCircle, Clock, AlertCircle, ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../../i18n/LanguageContext';
 import './AdminGrievances.css';
 
 const AdminGrievances = () => {
+  const { t, translateCategory, translateStatus } = useLanguage();
   const [grievances, setGrievances] = useState([]);
   const [selectedGrievance, setSelectedGrievance] = useState(null);
   const [adminComments, setAdminComments] = useState('');
@@ -88,8 +90,8 @@ const AdminGrievances = () => {
           {/* Grievances Table */}
           <div className="table-card">
             <div className="card-header">
-              <h2 className="card-title">Submitted Grievances</h2>
-              <p className="card-description">Review and manage citizen grievances</p>
+              <h2 className="card-title">{t('admin.grievanceMgmt')}</h2>
+              <p className="card-description">{t('grievances.subtitle')}</p>
             </div>
             <div className="card-content">
               {filteredGrievances.length === 0 ? (
@@ -115,7 +117,7 @@ const AdminGrievances = () => {
                       {filteredGrievances.map((grievance) => (
                         <tr key={grievance._id}>
                           <td className="font-medium">{grievance._id}</td>
-                          <td>{grievance.category}</td>
+                          <td>{translateCategory(grievance.category)}</td>
                           <td>{grievance.name || 'Anonymous'}</td>
                           <td>
                             <span className={`badge ${getPriorityColor(grievance.priority)}`}>
@@ -125,7 +127,7 @@ const AdminGrievances = () => {
                           <td>{new Date(grievance.submittedAt).toLocaleDateString()}</td>
                           <td>
                             <span className={`badge ${getStatusColor(grievance.status)}`}>
-                              {grievance.status}
+                              {translateStatus(grievance.status)}
                             </span>
                           </td>
                           <td>

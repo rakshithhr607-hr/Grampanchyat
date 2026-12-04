@@ -3,7 +3,6 @@ import jwt from 'jsonwebtoken';
 import User from '../models/Users.js';
 import TokenBlacklist from '../models/TokenBlacklist.js';
 const generateToken = (user) => {
-  console.log('Signing token with JWT_SECRET:', process.env.JWT_SECRET);  // Debug log
   return jwt.sign(
     { id: user._id, role: user.role },
     process.env.JWT_SECRET,
@@ -180,4 +179,17 @@ export const logout = async (req, res) => {
     console.error('Logout error:', err);
     res.status(500).json({ message: 'Server error', error: err.message });
   }
+};
+
+export const getMe = async (req, res) => {
+  res.status(200).json({
+    user: {
+      id: req.user._id,
+      fullName: req.user.fullName,
+      role: req.user.role,
+      email: req.user.email,
+      phone: req.user.phone,
+      village: req.user.village,
+    },
+  });
 };

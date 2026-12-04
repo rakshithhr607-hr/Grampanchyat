@@ -1,8 +1,10 @@
 import React from 'react';
 import { Calendar, MapPin, User, Megaphone, AlertTriangle, Info, MessageCircle } from 'lucide-react';
+import { useLanguage } from '../../i18n/LanguageContext';
 import './NoticeBoard.css';
 
 const NoticeBoard = () => {
+  const { t } = useLanguage();
   const notices = [
     {
       id: 1,
@@ -72,10 +74,10 @@ const NoticeBoard = () => {
       <main className="noticeboard-main">
         <div className="noticeboard-header">
           <h1 className="noticeboard-title">
-            Notice Board
+            {t('notices.title')}
           </h1>
           <p className="noticeboard-subtitle">
-            Stay updated with latest announcements and important information
+            {t('notices.subtitle')}
           </p>
         </div>
 
@@ -127,22 +129,22 @@ const NoticeBoard = () => {
 
         {/* Quick Actions */}
         <div className="quick-actions">
-          <h3 className="quick-actions-title">Stay Connected</h3>
+          <h3 className="quick-actions-title">{t('notices.stayConnected')}</h3>
           <div className="quick-actions-grid">
             <div className="quick-action-item">
               <Megaphone className="quick-action-icon emergency" />
-              <h4 className="quick-action-title">Emergency Alerts</h4>
-              <p className="quick-action-description">Get instant notifications for urgent announcements</p>
+              <h4 className="quick-action-title">{t('notices.emergency')}</h4>
+              <p className="quick-action-description">{t('notices.emergencyDesc')}</p>
             </div>
             <div className="quick-action-item">
               <MessageCircle className="quick-action-icon whatsapp" />
-              <h4 className="quick-action-title">WhatsApp Updates</h4>
-              <p className="quick-action-description">Share important notices with your community</p>
+              <h4 className="quick-action-title">{t('notices.whatsapp')}</h4>
+              <p className="quick-action-description">{t('notices.whatsappDesc')}</p>
             </div>
             <div className="quick-action-item">
               <Calendar className="quick-action-icon calendar" />
-              <h4 className="quick-action-title">Event Calendar</h4>
-              <p className="quick-action-description">Never miss important village events and meetings</p>
+              <h4 className="quick-action-title">{t('notices.calendar')}</h4>
+              <p className="quick-action-description">{t('notices.calendarDesc')}</p>
             </div>
           </div>
         </div>

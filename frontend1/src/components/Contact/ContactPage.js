@@ -1,52 +1,54 @@
 import React from 'react';
+import { useLanguage } from '../../i18n/LanguageContext';
 import './ContactPage.css';
 
 const ContactPage = () => {
+  const { t } = useLanguage();
   return (
     <div className="contact-container">
-      <h2 className="contact-title">Contact Us</h2>
+      <h2 className="contact-title">{t('contact.title')}</h2>
 
       <div className="contact-grid">
         {/* Contact Form */}
         <div className="contact-card">
-          <h3>Send us a message</h3>
+          <h3>{t('contact.sendMessage')}</h3>
           <form className="contact-form">
             <div className="form-group">
-              <label>Full Name</label>
-              <input type="text" placeholder="Your Name" required />
+              <label>{t('auth.fullName')}</label>
+              <input type="text" placeholder={t('auth.fullName')} required />
             </div>
             <div className="form-group">
-              <label>Email Address</label>
+              <label>{t('auth.email')}</label>
               <input type="email" placeholder="example@email.com" required />
             </div>
             <div className="form-group">
-              <label>Subject</label>
-              <input type="text" placeholder="Subject" required />
+              <label>{t('contact.subject')}</label>
+              <input type="text" placeholder={t('contact.subject')} required />
             </div>
             <div className="form-group">
-              <label>Message</label>
-              <textarea rows="4" placeholder="Your message" required></textarea>
+              <label>{t('contact.message')}</label>
+              <textarea rows="4" placeholder={t('contact.message')} required></textarea>
             </div>
-            <button type="submit">Send Message</button>
+            <button type="submit">{t('contact.sendBtn')}</button>
           </form>
         </div>
 
         {/* Contact Information */}
         <div className="contact-card contact-info">
-          <h3>Our Contact Details</h3>
+          <h3>{t('contact.detailsTitle')}</h3>
           <ul>
             <li>
-              📞 <strong>Phone:</strong> <a href="tel:+919876543210">+91 98765 43210</a>
+              📞 <strong>{t('auth.phone')}:</strong> <a href="tel:+919876543210">+91 98765 43210</a>
             </li>
             <li>
-              📧 <strong>Email:</strong>{' '}
+              📧 <strong>{t('auth.email')}:</strong>{' '}
               <a href="mailto:support@tourplanner.com">support@tourplanner.com</a>
             </li>
             <li>
-              📍 <strong>Address:</strong> A-204, Innovation Tower, Mumbai, Maharashtra, India
+              📍 <strong>Address:</strong> Bengaluru, Karnataka, India
             </li>
             <li>
-              🕒 <strong>Working Hours:</strong> Mon - Sat, 9:00 AM - 6:00 PM
+              🕒 <strong>{t('contact.workingHours')}</strong> Mon - Sat, 9:00 AM - 6:00 PM
             </li>
           </ul>
           <div className="contact-map">

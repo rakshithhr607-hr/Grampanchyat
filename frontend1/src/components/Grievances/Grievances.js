@@ -7,9 +7,11 @@ import {
   CheckCircle,
   AlertTriangle
 } from 'lucide-react';
+import { useLanguage } from '../../i18n/LanguageContext';
 import './Grievances.css';
 
 const Grievances = () => {
+  const { t, translateCategory } = useLanguage();
   const [grievances, setGrievances] = useState([]);
   const [selectedGrievance, setSelectedGrievance] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -115,8 +117,8 @@ const Grievances = () => {
     <div className="grievances-container">
       <section className="hero-section">
         <div className="hero-content">
-          <h1 className="hero-title">Grievance Portal</h1>
-          <p className="hero-subtitle">Submit your complaints and track their resolution status</p>
+          <h1 className="hero-title">{t('grievances.title')}</h1>
+          <p className="hero-subtitle">{t('grievances.subtitle')}</p>
         </div>
       </section>
 
@@ -128,15 +130,15 @@ const Grievances = () => {
               <div className="card-header">
                 <h2 className="card-title">
                   <MessageSquare className="icon message-icon" />
-                  Submit a Grievance
+                  {t('grievances.submitTitle')}
                 </h2>
-                <p className="card-description">Fill out the form below to submit your complaint</p>
+                <p className="card-description">{t('grievances.submitSubtitle')}</p>
               </div>
               <div className="card-content">
                 <form onSubmit={handleSubmit} className="grievance-form">
                   <div className="form-row">
                     <div className="form-group">
-                      <label htmlFor="name">Full Name *</label>
+                      <label htmlFor="name">{t('auth.fullName')} *</label>
                       <input
                         id="name"
                         type="text"
@@ -147,7 +149,7 @@ const Grievances = () => {
                       />
                     </div>
                     <div className="form-group">
-                      <label htmlFor="phone">Phone Number *</label>
+                      <label htmlFor="phone">{t('auth.phone')} *</label>
                       <input
                         id="phone"
                         type="tel"
@@ -161,7 +163,7 @@ const Grievances = () => {
 
                   <div className="form-row">
                     <div className="form-group">
-                      <label htmlFor="email">Email Address</label>
+                      <label htmlFor="email">{t('auth.email')}</label>
                       <input
                         id="email"
                         type="email"
@@ -171,7 +173,7 @@ const Grievances = () => {
                       />
                     </div>
                     <div className="form-group">
-                      <label htmlFor="address">Address *</label>
+                      <label htmlFor="address">{t('grievances.address')}</label>
                       <input
                         id="address"
                         type="text"
@@ -185,7 +187,7 @@ const Grievances = () => {
 
                   <div className="form-row">
                     <div className="form-group">
-                      <label htmlFor="category">Category *</label>
+                      <label htmlFor="category">{t('grievances.category')}</label>
                       <select
                         id="category"
                         value={formData.category}
@@ -193,14 +195,14 @@ const Grievances = () => {
                         required
                         className="form-select"
                       >
-                        <option value="">Select Category</option>
+                        <option value="">{t('complaints.selectCategory')}</option>
                         {categories.map((cat) => (
-                          <option key={cat} value={cat}>{cat}</option>
+                          <option key={cat} value={cat}>{translateCategory(cat)}</option>
                         ))}
                       </select>
                     </div>
                     <div className="form-group">
-                      <label htmlFor="priority">Priority *</label>
+                      <label htmlFor="priority">{t('grievances.priority')}</label>
                       <select
                         id="priority"
                         value={formData.priority}
@@ -216,7 +218,7 @@ const Grievances = () => {
                   </div>
 
                   <div className="form-group">
-                    <label htmlFor="description">Description *</label>
+                    <label htmlFor="description">{t('grievances.description')}</label>
                     <textarea
                       id="description"
                       value={formData.description}
@@ -228,7 +230,7 @@ const Grievances = () => {
                   </div>
 
                   <button type="submit" disabled={isSubmitting} className="btn btn-primary">
-                    {isSubmitting ? 'Submitting...' : <>Submit <Send className="btn-icon" /></>}
+                    {isSubmitting ? t('grievances.submitting') : <>{t('grievances.submitBtn')} <Send className="btn-icon" /></>}
                   </button>
 
                   {error && <p className="error-message">{error}</p>}
@@ -243,9 +245,9 @@ const Grievances = () => {
               <div className="card-header">
                 <h2 className="card-title">
                   <Eye className="icon eye-icon" />
-                  Track Your Grievances
+                  {t('grievances.trackTitle')}
                 </h2>
-                <p className="card-description">Enter your phone number to view your submitted grievances</p>
+                <p className="card-description">{t('grievances.trackSubtitle')}</p>
               </div>
               <div className="card-content">
                 <form
@@ -258,7 +260,7 @@ const Grievances = () => {
                   <div className="track-input-row">
                     <input
                       type="tel"
-                      placeholder="Enter phone number"
+                      placeholder={t('grievances.enterPhone')}
                       value={phoneToTrack}
                       onChange={(e) => setPhoneToTrack(e.target.value)}
                       required
@@ -269,7 +271,7 @@ const Grievances = () => {
                       disabled={!phoneToTrack || loadingGrievances}
                       className="btn btn-secondary"
                     >
-                      {loadingGrievances ? 'Loading...' : 'Track'}
+                      {loadingGrievances ? '...' : t('grievances.trackBtn')}
                     </button>
                   </div>
                 </form>
@@ -277,7 +279,7 @@ const Grievances = () => {
                 {error && <p className="error-message">{error}</p>}
 
                 {!loadingGrievances && grievances.length === 0 && phoneToTrack && !error && (
-                  <p>No grievances found for this phone number.</p>
+                  <p>{t('grievances.noFound')}</p>
                 )}
 
                 <ul className="grievance-list">

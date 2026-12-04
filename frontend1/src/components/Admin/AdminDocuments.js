@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
+import { useLanguage } from "../../i18n/LanguageContext";
 
 const AdminDocuments = () => {
+  const { t, translateStatus } = useLanguage();
   const [applications, setApplications] = useState([]);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
@@ -89,7 +91,7 @@ const AdminDocuments = () => {
   return (
     <div className="admin-documents">
       <header className="header-section">
-        <h1 className="page-title">Certificate Applications</h1>
+        <h1 className="page-title">{t('admin.certApps')}</h1>
         {message && <p className="message">{message}</p>}
       </header>
 
@@ -136,7 +138,7 @@ const AdminDocuments = () => {
                           (app.status || "pending").toLowerCase()
                         }`}
                       >
-                        {app.status}
+                        {translateStatus(app.status)}
                       </span>
                     </td>
                     <td>{new Date(app.createdAt).toLocaleString()}</td>

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Award, Users, Home, Heart, Banknote, ArrowRight, ExternalLink } from 'lucide-react';
+import { useLanguage } from '../../i18n/LanguageContext';
 import './Schemes.css';
 
 const iconMap = {
@@ -84,6 +85,7 @@ const staticSchemes = [
 ];
 
 const Schemes = () => {
+  const { t } = useLanguage();
   const [schemes, setSchemes] = useState([]);
 
   useEffect(() => {
@@ -115,10 +117,9 @@ const Schemes = () => {
     <div className="schemes-container">
       <section className="hero-section">
         <div className="hero-content">
-          <h1 className="hero-title">Government Schemes</h1>
+          <h1 className="hero-title">{t('schemes.title')}</h1>
           <p className="hero-description">
-            Access various central and state government welfare schemes designed 
-            to support rural communities and improve quality of life
+            {t('schemes.subtitle')}
           </p>
         </div>
       </section>
@@ -144,17 +145,17 @@ const Schemes = () => {
               <div className="scheme-content">
                 <div className="scheme-details">
                   <div className="scheme-benefit">
-                    <h4 className="detail-label">Benefit</h4>
+                    <h4 className="detail-label">{t('schemes.benefit')}</h4>
                     <p className={`benefit-amount ${scheme.colorClass}-text`}>
                       {scheme.benefit}
                     </p>
                   </div>
                   <div className="scheme-eligibility">
-                    <h4 className="detail-label">Eligibility</h4>
+                    <h4 className="detail-label">{t('schemes.eligibility')}</h4>
                     <p className="eligibility-text">{scheme.eligibility}</p>
                   </div>
                   <div className="scheme-documents">
-                    <h4 className="detail-label">Required Documents</h4>
+                    <h4 className="detail-label">{t('schemes.requiredDocs')}</h4>
                     <ul className="documents-list">
                       {scheme.documents.map((doc, idx) => (
                         <li key={idx} className="document-item">
@@ -171,7 +172,7 @@ const Schemes = () => {
                       rel="noopener noreferrer"
                       className={`apply-button ${scheme.colorClass}-button`}
                     >
-                      Apply Now
+                      {t('schemes.applyNow')}
                       <ArrowRight className="button-arrow" />
                     </a>
                     <button className="details-button">
