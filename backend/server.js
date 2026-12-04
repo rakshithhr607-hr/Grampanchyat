@@ -1,3 +1,4 @@
+
 import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
@@ -14,30 +15,33 @@ import noticeRoutes from './routes/noticeRoutes.js';
 import complaintRoutes from './routes/complaintRoutes.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
 dotenv.config({ path: path.join(__dirname, '.env') });
-connectDB();
 
 const app = express();
 
-// ✅ CORS setup for deployed frontend
+// CORS configuration
 app.use(cors({
   origin: [
     'http://localhost:3000',
     'http://localhost:3001',
-    'https://gram-connect.vercel.app'
+    'https://gram-panchayat-frontend-xi.vercel.app'
   ],
   credentials: true
 }));
 
 app.use(express.json());
+
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-// Remove i18n if unused
+// Welcome API
 app.get('/api/welcome', (req, res) => {
-  res.json({ message: 'Welcome to GramConnect API 🎉' });
+  res.json({
+    message: 'Welcome to GramConnect API 🎉'
+  });
 });
 
-
+// API routes
 app.use('/api/auth', authRoutes);
 app.use('/api/certificates', certificateRoutes);
 app.use('/api/schemes', schemeRoutes);
@@ -46,5 +50,12 @@ app.use('/api/community', communityRoutes);
 app.use('/api/notices', noticeRoutes);
 app.use('/api/complaints', complaintRoutes);
 
+// Database connection
+connectDB();
+
+// Server
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
