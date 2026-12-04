@@ -1,6 +1,8 @@
+
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { API_BASE_URL } from '../../utils/api';
 import './Register.css';
 
 const Register = () => {
@@ -8,6 +10,7 @@ const Register = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loginType, setLoginType] = useState('citizen');
+
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -36,10 +39,12 @@ const Register = () => {
       alert(t('auth.passwordMismatch'));
       return;
     }
-     const endpoint =
-        loginType === 'citizen'
-    ? 'http://localhost:5000/api/auth/register/citizen'
-    : 'http://localhost:5000/api/auth/register/admin';
+
+    const endpoint =
+      loginType === 'citizen'
+        ? `${API_BASE_URL}/api/auth/register/citizen`
+        : `${API_BASE_URL}/api/auth/register/admin`;
+
     const designationRoleMap = {
       grampanchayat_official: 'sarpanch',
       block_development_officer: 'gramsevak',
@@ -70,7 +75,9 @@ const Register = () => {
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json'
+        },
         body: JSON.stringify(payload),
       });
 
@@ -83,7 +90,7 @@ const Register = () => {
         alert(data.message || 'Registration failed.');
       }
     } catch (error) {
-      console.error('Error:', error);
+      console.error('Registration error:', error);
       alert('Something went wrong. Please try again later.');
     }
   };
@@ -95,8 +102,12 @@ const Register = () => {
       <main className="register-main">
         <div className="register-card">
           <div className="register-card-header">
-            <h2 className="register-card-title">{t('auth.createAccount')}</h2>
-            <p className="register-card-description">{t('auth.registerSubtitle')}</p>
+            <h2 className="register-card-title">
+              {t('auth.createAccount')}
+            </h2>
+            <p className="register-card-description">
+              {t('auth.registerSubtitle')}
+            </p>
           </div>
 
           <div className="tabs">
@@ -108,6 +119,7 @@ const Register = () => {
               >
                 {t('auth.citizen')}
               </button>
+
               <button
                 className={`tab-button ${loginType === 'official' ? 'active' : ''}`}
                 onClick={() => setLoginType('official')}
@@ -118,8 +130,11 @@ const Register = () => {
             </div>
 
             <form onSubmit={handleSubmit} className="register-form">
+
               <div className="form-group">
-                <label htmlFor="fullName" className="form-label">{t('auth.fullName')}</label>
+                <label htmlFor="fullName" className="form-label">
+                  {t('auth.fullName')}
+                </label>
                 <input
                   id="fullName"
                   name="fullName"
@@ -134,7 +149,9 @@ const Register = () => {
 
               <div className="form-group">
                 <label htmlFor="email" className="form-label">
-                  {loginType === 'citizen' ? t('auth.email') : t('auth.officialEmail')}
+                  {loginType === 'citizen'
+                    ? t('auth.email')
+                    : t('auth.officialEmail')}
                 </label>
                 <input
                   id="email"
@@ -151,7 +168,9 @@ const Register = () => {
               {loginType === 'citizen' && (
                 <>
                   <div className="form-group">
-                    <label htmlFor="phone" className="form-label">{t('auth.phone')}</label>
+                    <label htmlFor="phone" className="form-label">
+                      {t('auth.phone')}
+                    </label>
                     <input
                       id="phone"
                       name="phone"
@@ -165,7 +184,9 @@ const Register = () => {
                   </div>
 
                   <div className="form-group">
-                    <label htmlFor="village" className="form-label">{t('auth.village')}</label>
+                    <label htmlFor="village" className="form-label">
+                      {t('auth.village')}
+                    </label>
                     <input
                       id="village"
                       name="village"
@@ -183,7 +204,9 @@ const Register = () => {
               {loginType === 'official' && (
                 <>
                   <div className="form-group">
-                    <label htmlFor="designation" className="form-label">{t('auth.designation')}</label>
+                    <label htmlFor="designation" className="form-label">
+                      {t('auth.designation')}
+                    </label>
                     <select
                       id="designation"
                       name="designation"
@@ -192,14 +215,22 @@ const Register = () => {
                       onChange={handleChange}
                       required
                     >
-                      <option value="">{t('auth.selectDesignation')}</option>
-                      <option value="grampanchayat_official">sarpanch</option>
-                      <option value="block_development_officer">gramsevak</option>
+                      <option value="">
+                        {t('auth.selectDesignation')}
+                      </option>
+                      <option value="grampanchayat_official">
+                        sarpanch
+                      </option>
+                      <option value="block_development_officer">
+                        gramsevak
+                      </option>
                     </select>
                   </div>
 
                   <div className="form-group">
-                    <label htmlFor="employeeId" className="form-label">{t('auth.employeeId')}</label>
+                    <label htmlFor="employeeId" className="form-label">
+                      {t('auth.employeeId')}
+                    </label>
                     <input
                       id="employeeId"
                       name="employeeId"
@@ -213,7 +244,9 @@ const Register = () => {
                   </div>
 
                   <div className="form-group">
-                    <label htmlFor="district" className="form-label">{t('auth.district')}</label>
+                    <label htmlFor="district" className="form-label">
+                      {t('auth.district')}
+                    </label>
                     <input
                       id="district"
                       name="district"
@@ -229,7 +262,9 @@ const Register = () => {
               )}
 
               <div className="form-group">
-                <label htmlFor="password" className="form-label">{t('auth.password')}</label>
+                <label htmlFor="password" className="form-label">
+                  {t('auth.password')}
+                </label>
                 <div className="input-wrapper">
                   <input
                     id="password"
@@ -252,7 +287,9 @@ const Register = () => {
               </div>
 
               <div className="form-group">
-                <label htmlFor="confirmPassword" className="form-label">{t('auth.confirmPassword')}</label>
+                <label htmlFor="confirmPassword" className="form-label">
+                  {t('auth.confirmPassword')}
+                </label>
                 <div className="input-wrapper">
                   <input
                     id="confirmPassword"
@@ -267,7 +304,9 @@ const Register = () => {
                   <button
                     type="button"
                     className="password-toggle-button"
-                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                    onClick={() =>
+                      setShowConfirmPassword(!showConfirmPassword)
+                    }
                   >
                     {showConfirmPassword ? t('auth.hide') : t('auth.show')}
                   </button>
@@ -279,8 +318,10 @@ const Register = () => {
               </button>
 
               <p className="register-link">
-                {t('auth.haveAccount')} <Link to="/login">{t('nav.login')}</Link>
+                {t('auth.haveAccount')}{' '}
+                <Link to="/login">{t('nav.login')}</Link>
               </p>
+
             </form>
           </div>
         </div>
